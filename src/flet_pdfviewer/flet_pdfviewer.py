@@ -150,7 +150,7 @@ class PdfViewer(ConstrainedControl):
     
     async def get_current_page(self) -> int:
         """Gets the current page number of the PDF document."""
-        result = await self.invoke_method_async("getCurrentPage")
+        result = await self.invoke_method_async("getCurrentPage", wait_for_result=True)
         return int(result) if result else 1
     
     async def get_current_zoom_level(self) -> float:
@@ -160,5 +160,5 @@ class PdfViewer(ConstrainedControl):
     
     async def get_total_pages(self) -> int:
         """Gets the total number of pages in the PDF document."""
-        result = await self.invoke_method_async("getTotalPages")
+        result = await self.invoke_method_async("getTotalPages", wait_for_result=True)
         return int(result) if result else 0
